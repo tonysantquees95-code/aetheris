@@ -1,0 +1,31 @@
+{
+  "FIRE": {
+    "NATURE": 1.5,
+    "WATER": 0.67,
+    "FIRE": 0.67,
+    "ROCK": 0.67
+  },
+  "WATER": {
+    "FIRE": 1.5,
+    "ROCK": 1.5,
+    "WATER": 0.67,
+    "NATURE": 0.67
+  },
+  "NATURE": {
+    "WATER": 1.5,
+    "ROCK": 1.5,
+    "FIRE": 0.67,
+    "NATURE": 0.67,
+    "WIND": 0.67
+  },
+  "WIND": {
+    "NATURE": 1.5,
+    "ROCK": 0.67
+  },
+  "ROCK": {
+    "FIRE": 1.5,
+    "WIND": 1.5,
+    "WATER": 0.67
+  },
+  "NEUTRAL": {}
+}

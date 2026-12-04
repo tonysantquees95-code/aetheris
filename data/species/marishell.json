@@ -1,0 +1,36 @@
+{
+  "id": "marishell",
+  "name": "Marishell",
+  "types": [
+    "WATER"
+  ],
+  "baseStats": {
+    "hp": 64,
+    "atk": 48,
+    "def": 72,
+    "spAtk": 56,
+    "spDef": 68,
+    "spd": 42
+  },
+  "catchRate": 45,
+  "baseXpYield": 64,
+  "evolution": {
+    "level": 16,
+    "targetSpeciesId": "coraltort"
+  },
+  "learnset": [
+    {
+      "level": 1,
+      "moveId": "tide_shell"
+    },
+    {
+      "level": 4,
+      "moveId": "quick_tackle"
+    }
+  ],
+  "color": [
+    0.15,
+    0.55,
+    0.9
+  ]
+}

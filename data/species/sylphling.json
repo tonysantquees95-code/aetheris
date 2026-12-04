@@ -1,0 +1,36 @@
+{
+  "id": "sylphling",
+  "name": "Sylphling",
+  "types": [
+    "NATURE"
+  ],
+  "baseStats": {
+    "hp": 58,
+    "atk": 54,
+    "def": 56,
+    "spAtk": 66,
+    "spDef": 62,
+    "spd": 58
+  },
+  "catchRate": 45,
+  "baseXpYield": 64,
+  "evolution": {
+    "level": 16,
+    "targetSpeciesId": "floravale"
+  },
+  "learnset": [
+    {
+      "level": 1,
+      "moveId": "briar_pulse"
+    },
+    {
+      "level": 4,
+      "moveId": "quick_tackle"
+    }
+  ],
+  "color": [
+    0.2,
+    0.78,
+    0.35
+  ]
+}

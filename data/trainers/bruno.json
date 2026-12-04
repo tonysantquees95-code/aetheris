@@ -1,0 +1,26 @@
+{
+  "id": "bruno",
+  "name": "Bruno, guardião do bosque",
+  "team": [
+    {
+      "speciesId": "brisaclaw",
+      "level": 8
+    },
+    {
+      "speciesId": "marishell",
+      "level": 9
+    },
+    {
+      "speciesId": "floravale",
+      "level": 11
+    }
+  ],
+  "intro": "Ninguém passa sem me vencer.",
+  "defeated": "O caminho é seu.",
+  "after": "As falésias estão abertas, ao norte.",
+  "color": [
+    0.45,
+    0.28,
+    0.12
+  ]
+}

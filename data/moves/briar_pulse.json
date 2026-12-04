@@ -1,0 +1,9 @@
+{
+  "id": "briar_pulse",
+  "name": "Pulso de Espinhos",
+  "type": "NATURE",
+  "category": "SPECIAL",
+  "power": 45,
+  "accuracy": 100,
+  "priority": 0
+}

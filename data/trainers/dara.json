@@ -1,0 +1,26 @@
+{
+  "id": "dara",
+  "name": "Dara, mestra das falésias",
+  "team": [
+    {
+      "speciesId": "coraltort",
+      "level": 14
+    },
+    {
+      "speciesId": "pyrovulp",
+      "level": 15
+    },
+    {
+      "speciesId": "galeroc",
+      "level": 16
+    }
+  ],
+  "intro": "Aqui só chega quem treinou de verdade.",
+  "defeated": "Impressionante.",
+  "after": "Volte quando quiser.",
+  "color": [
+    0.55,
+    0.1,
+    0.35
+  ]
+}

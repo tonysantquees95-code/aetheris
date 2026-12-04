@@ -1,0 +1,81 @@
+name: App (Android)
+
+# Testa o jogo e gera o APK. Cada versão boa vira uma release "1.N" com Aetheris.apk.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: app
+  cancel-in-progress: true
+
+env:
+  GODOT: "4.3-stable"
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Baixar o Godot e os modelos de exportação
+        run: |
+          base="https://github.com/godotengine/godot/releases/download/$GODOT"
+          curl -fsSL --retry 5 -o g.zip "$base/Godot_v${GODOT}_linux.x86_64.zip"
+          curl -fsSL --retry 5 -o t.tpz "$base/Godot_v${GODOT}_export_templates.tpz"
+          unzip -q g.zip -d "$RUNNER_TEMP/godot"
+          mv "$RUNNER_TEMP/godot/Godot_v${GODOT}_linux.x86_64" "$RUNNER_TEMP/godot/godot"
+          echo "$RUNNER_TEMP/godot" >> "$GITHUB_PATH"
+          T="$HOME/.local/share/godot/export_templates/${GODOT/-/.}"
+          mkdir -p "$T" && unzip -qj t.tpz 'templates/android*' templates/version.txt -d "$T"
+          rm g.zip t.tpz
+      - name: Importar e testar
+        run: |
+          godot --headless --path . --import
+          timeout 600 godot --headless --path . --fixed-fps 60 -s res://tests/run_tests.gd 2>&1 | tee testes.log
+          grep -q ", 0 falhas" testes.log
+          ! grep -q "SCRIPT ERROR" testes.log
+          python3 tools/validate_data.py
+      - name: Exportar o APK
+        run: |
+          N=${{ github.run_number }}
+          sed -i "s|^config/version=.*|config/version=\"1.$N\"|; s|^config/build=.*|config/build=$N|" project.godot
+          sed -i "s|^version/code=.*|version/code=$((100 + N))|; s|^version/name=.*|version/name=\"1.$N\"|" export_presets.cfg
+          # chave descartável só para o Godot exportar; a permanente assina logo depois
+          keytool -genkeypair -keystore "$RUNNER_TEMP/temp.keystore" -alias temp -keyalg RSA -keysize 2048 -validity 2 -storepass temporaria -keypass temporaria -dname "CN=Temporaria"
+          mkdir -p "$HOME/.config/godot" build
+          printf '[gd_resource type="EditorSettings" format=3]\n\n[resource]\nexport/android/android_sdk_path = "%s"\nexport/android/java_sdk_path = "%s"\n' "$ANDROID_HOME" "$JAVA_HOME" > "$HOME/.config/godot/editor_settings-4.3.tres"
+          GODOT_ANDROID_KEYSTORE_RELEASE_PATH="$RUNNER_TEMP/temp.keystore" GODOT_ANDROID_KEYSTORE_RELEASE_USER=temp GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD=temporaria \
+            godot --headless --path . --export-release Android build/Aetheris.apk
+          test -s build/Aetheris.apk
+      - name: Assinar o APK
+        run: bash .github/assinar-apk.sh build/Aetheris.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aetheris-android
+          path: build/Aetheris.apk
+          if-no-files-found: error
+
+  publicar:
+    needs: [android]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: aetheris-android
+      - name: Publicar a versão
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "1.${{ github.run_number }}" Aetheris.apk --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Aetheris 1.${{ github.run_number }}" --latest

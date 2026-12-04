@@ -1,0 +1,9 @@
+{
+  "id": "ember_dash",
+  "name": "Investida de Brasa",
+  "type": "FIRE",
+  "category": "PHYSICAL",
+  "power": 45,
+  "accuracy": 100,
+  "priority": 1
+}

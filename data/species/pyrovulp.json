@@ -1,0 +1,36 @@
+{
+  "id": "pyrovulp",
+  "name": "Pyrovulp",
+  "types": [
+    "FIRE"
+  ],
+  "baseStats": {
+    "hp": 68,
+    "atk": 88,
+    "def": 60,
+    "spAtk": 82,
+    "spDef": 64,
+    "spd": 92
+  },
+  "catchRate": 45,
+  "baseXpYield": 124,
+  "learnset": [
+    {
+      "level": 1,
+      "moveId": "ember_dash"
+    },
+    {
+      "level": 4,
+      "moveId": "quick_tackle"
+    },
+    {
+      "level": 16,
+      "moveId": "blaze_fang"
+    }
+  ],
+  "color": [
+    0.8,
+    0.12,
+    0.08
+  ]
+}

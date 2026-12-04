@@ -1,0 +1,30 @@
+{
+  "id": "clareira",
+  "name": "Clareira Costeira",
+  "groundColor": [
+    0.24,
+    0.62,
+    0.32
+  ],
+  "skyColor": [
+    0.45,
+    0.72,
+    0.95
+  ],
+  "wild": [
+    "brisaclaw",
+    "sylphling",
+    "marishell",
+    "ignisfox"
+  ],
+  "levels": [
+    3,
+    5
+  ],
+  "exits": {
+    "north": {
+      "to": "bosque"
+    }
+  },
+  "trainer": "nina"
+}

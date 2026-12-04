@@ -1,0 +1,36 @@
+{
+  "id": "floravale",
+  "name": "Floravale",
+  "types": [
+    "NATURE"
+  ],
+  "baseStats": {
+    "hp": 76,
+    "atk": 68,
+    "def": 72,
+    "spAtk": 90,
+    "spDef": 82,
+    "spd": 70
+  },
+  "catchRate": 45,
+  "baseXpYield": 124,
+  "learnset": [
+    {
+      "level": 1,
+      "moveId": "briar_pulse"
+    },
+    {
+      "level": 4,
+      "moveId": "quick_tackle"
+    },
+    {
+      "level": 16,
+      "moveId": "petal_storm"
+    }
+  ],
+  "color": [
+    0.75,
+    0.3,
+    0.7
+  ]
+}

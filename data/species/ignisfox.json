@@ -1,0 +1,36 @@
+{
+  "id": "ignisfox",
+  "name": "Ignisfox",
+  "types": [
+    "FIRE"
+  ],
+  "baseStats": {
+    "hp": 52,
+    "atk": 68,
+    "def": 46,
+    "spAtk": 64,
+    "spDef": 50,
+    "spd": 76
+  },
+  "catchRate": 45,
+  "baseXpYield": 64,
+  "evolution": {
+    "level": 16,
+    "targetSpeciesId": "pyrovulp"
+  },
+  "learnset": [
+    {
+      "level": 1,
+      "moveId": "ember_dash"
+    },
+    {
+      "level": 4,
+      "moveId": "quick_tackle"
+    }
+  ],
+  "color": [
+    0.95,
+    0.35,
+    0.15
+  ]
+}

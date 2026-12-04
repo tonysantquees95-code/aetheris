@@ -1,0 +1,37 @@
+{
+  "id": "coraltort",
+  "name": "Coraltort",
+  "types": [
+    "WATER",
+    "ROCK"
+  ],
+  "baseStats": {
+    "hp": 86,
+    "atk": 62,
+    "def": 96,
+    "spAtk": 74,
+    "spDef": 88,
+    "spd": 48
+  },
+  "catchRate": 45,
+  "baseXpYield": 124,
+  "learnset": [
+    {
+      "level": 1,
+      "moveId": "tide_shell"
+    },
+    {
+      "level": 4,
+      "moveId": "quick_tackle"
+    },
+    {
+      "level": 16,
+      "moveId": "reef_crash"
+    }
+  ],
+  "color": [
+    0.1,
+    0.35,
+    0.7
+  ]
+}

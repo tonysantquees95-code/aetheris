@@ -1,0 +1,9 @@
+{
+  "id": "petal_storm",
+  "name": "Tempestade de Pétalas",
+  "type": "NATURE",
+  "category": "SPECIAL",
+  "power": 65,
+  "accuracy": 95,
+  "priority": 0
+}

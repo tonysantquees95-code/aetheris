@@ -1,0 +1,9 @@
+{
+  "id": "tide_shell",
+  "name": "Casco da Maré",
+  "type": "WATER",
+  "category": "SPECIAL",
+  "power": 45,
+  "accuracy": 100,
+  "priority": 0
+}

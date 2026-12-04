@@ -1,0 +1,9 @@
+{
+  "id": "stone_gale",
+  "name": "Vendaval de Pedra",
+  "type": "ROCK",
+  "category": "PHYSICAL",
+  "power": 65,
+  "accuracy": 90,
+  "priority": 0
+}

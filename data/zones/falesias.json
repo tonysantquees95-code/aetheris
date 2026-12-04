@@ -1,0 +1,29 @@
+{
+  "id": "falesias",
+  "name": "Falésias de Brasa",
+  "groundColor": [
+    0.55,
+    0.34,
+    0.22
+  ],
+  "skyColor": [
+    0.93,
+    0.62,
+    0.42
+  ],
+  "wild": [
+    "ignisfox",
+    "brisaclaw",
+    "marishell"
+  ],
+  "levels": [
+    12,
+    15
+  ],
+  "exits": {
+    "south": {
+      "to": "bosque"
+    }
+  },
+  "trainer": "dara"
+}

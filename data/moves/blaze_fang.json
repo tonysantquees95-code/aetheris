@@ -1,0 +1,9 @@
+{
+  "id": "blaze_fang",
+  "name": "Presa Ardente",
+  "type": "FIRE",
+  "category": "PHYSICAL",
+  "power": 65,
+  "accuracy": 95,
+  "priority": 0
+}

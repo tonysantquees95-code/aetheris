@@ -1,0 +1,9 @@
+{
+  "id": "quick_tackle",
+  "name": "Investida",
+  "type": "NEUTRAL",
+  "category": "PHYSICAL",
+  "power": 35,
+  "accuracy": 100,
+  "priority": 0
+}

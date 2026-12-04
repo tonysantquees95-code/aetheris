@@ -1,0 +1,37 @@
+{
+  "id": "brisaclaw",
+  "name": "Brisaclaw",
+  "types": [
+    "WIND",
+    "ROCK"
+  ],
+  "baseStats": {
+    "hp": 55,
+    "atk": 62,
+    "def": 60,
+    "spAtk": 50,
+    "spDef": 48,
+    "spd": 65
+  },
+  "catchRate": 120,
+  "baseXpYield": 58,
+  "evolution": {
+    "level": 20,
+    "targetSpeciesId": "galeroc"
+  },
+  "learnset": [
+    {
+      "level": 1,
+      "moveId": "gust_talon"
+    },
+    {
+      "level": 3,
+      "moveId": "quick_tackle"
+    }
+  ],
+  "color": [
+    0.75,
+    0.72,
+    0.55
+  ]
+}

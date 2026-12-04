@@ -1,0 +1,22 @@
+{
+  "id": "nina",
+  "name": "Nina, aprendiz",
+  "team": [
+    {
+      "speciesId": "sylphling",
+      "level": 5
+    },
+    {
+      "speciesId": "brisaclaw",
+      "level": 6
+    }
+  ],
+  "intro": "Vamos ver o que sua criatura sabe!",
+  "defeated": "Você luta bem!",
+  "after": "O bosque fica ao norte.",
+  "color": [
+    0.95,
+    0.75,
+    0.2
+  ]
+}

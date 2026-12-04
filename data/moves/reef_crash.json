@@ -1,0 +1,9 @@
+{
+  "id": "reef_crash",
+  "name": "Impacto de Recife",
+  "type": "WATER",
+  "category": "SPECIAL",
+  "power": 65,
+  "accuracy": 95,
+  "priority": 0
+}

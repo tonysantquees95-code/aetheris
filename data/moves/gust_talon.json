@@ -1,0 +1,9 @@
+{
+  "id": "gust_talon",
+  "name": "Garra de Vento",
+  "type": "WIND",
+  "category": "PHYSICAL",
+  "power": 42,
+  "accuracy": 95,
+  "priority": 0
+}
