@@ -25,3 +25,5 @@ assert s.count("<application") == 1
 s = s.replace("<application", '<uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />\n\n    <application')
 open(p, "w").write(s)
 PY
+# bibliotecas comprimidas, como no APK anterior: o download da atualização fica bem menor
+printf '\nandroid {\n    packagingOptions {\n        jniLibs { useLegacyPackaging = true }\n    }\n}\n' >> android/build/build.gradle
