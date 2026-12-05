@@ -60,6 +60,18 @@ jobs:
           GODOT_ANDROID_KEYSTORE_RELEASE_PATH="$RUNNER_TEMP/temp.keystore" GODOT_ANDROID_KEYSTORE_RELEASE_USER=temp GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD=temporaria \
             godot --headless --path . --export-release Android build/Aetheris.apk
           test -s build/Aetheris.apk
+      - name: Conferir o instalador dentro do APK
+        run: |
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)
+          "$BT/aapt2" dump xmltree --file AndroidManifest.xml build/Aetheris.apk > manifesto.txt
+          for peca in REQUEST_INSTALL_PACKAGES org.godotengine.plugin.v2.AetherisInstalador com.godot.game.AetherisArquivos tech.vetorial.aetheris.atualizacao; do
+            grep -q "$peca" manifesto.txt && echo "ok: $peca" || { echo "::error::Falta $peca no APK"; exit 1; }
+          done
+          for classe in AetherisInstalador AetherisArquivos; do
+            unzip -p build/Aetheris.apk 'classes*.dex' | grep -aq "Lcom/godot/game/$classe;" && echo "ok: classe $classe" || { echo "::error::Falta a classe $classe"; exit 1; }
+          done
+          "$BT/aapt2" dump badging build/Aetheris.apk | grep -E "^package|SdkVersion|native-code"
+          ls -l build/Aetheris.apk
       - name: Assinar o APK
         # o servidor só entrega a chave na main; no ramo de teste o APK fica com a chave descartável
         if: github.ref == 'refs/heads/main'
