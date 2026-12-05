@@ -19,6 +19,12 @@ static func theme() -> Theme:
 	focus.draw_center = false
 	t.set_stylebox("focus", "Button", focus)
 	t.set_color("font_color", "Button", TEXT)
+	var track := _box(BUTTON.darkened(0.45), 12)
+	var fill := _box(ACCENT, 12)
+	track.set_content_margin_all(0)
+	fill.set_content_margin_all(0)
+	t.set_stylebox("background", "ProgressBar", track)
+	t.set_stylebox("fill", "ProgressBar", fill)
 	t.set_color("font_color", "Label", TEXT)
 	return t
 

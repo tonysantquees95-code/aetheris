@@ -5,3 +5,4 @@ build/
 *.idsig
 senha.txt
 __pycache__/
+android/

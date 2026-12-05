@@ -77,7 +77,8 @@ Novos: scripts/ui/TitleScreen.gd, UiKit.gd, scripts/world/HealPoint.gd, tests/ru
 ## APK e atualização
 Cada push na `main` compila pelo GitHub Actions (`.github/workflows/app.yml`) e publica a release `1.N` com `Aetheris.apk`.
 A chave de assinatura fica cifrada no servidor da Vetorial Tech (`.github/assinar-apk.sh`); não há chave neste repositório.
-No jogo, **Atualizar** procura a versão nova e abre o download no navegador; toque no arquivo para instalar.
+No jogo, **Atualizar** procura a versão nova, baixa com barra de progresso, confere o arquivo e instala quando você toca em **Instalar**.
+A parte Android do instalador está em `android-extra/` e é encaixada no modelo do Godot por `.github/preparar-android.sh`.
 
 ## Pendente
 - Teste no aparelho (barras, desempenho, som, Atualizar).

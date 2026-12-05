@@ -318,5 +318,26 @@ func _marco3(main: Node, state: Node) -> void:
 	ProjectSettings.set_setting("application/config/build", 1)
 	updater.read_release({"tag_name": "1.9", "assets": [{"browser_download_url": "https://exemplo.com/Aetheris.apk"}]})
 	check(updater.download_url.is_empty(), "recusa link de fora")
+	var sample := "user://teste_atualizacao.bin"
+	var out := FileAccess.open(sample, FileAccess.WRITE)
+	out.store_string("aetheris")
+	out.close()
+	updater.expected_size = 8
+	updater.expected_hash = "aetheris".sha256_text()
+	check(updater.file_is_good(sample), "aceita download íntegro")
+	updater.expected_hash = "outra".sha256_text()
+	check(not updater.file_is_good(sample), "recusa arquivo alterado")
+	updater.expected_hash = ""
+	updater.expected_size = 9
+	check(not updater.file_is_good(sample), "recusa download incompleto")
+	DirAccess.remove_absolute(sample)
+	ProjectSettings.set_setting("application/config/build", 1)
+	updater.read_release(release)
+	main.menu._show("update")
+	check(main.menu.download_button.visible and main.menu.download_button.text == "Baixar", "mostra Baixar")
+	updater.state = updater.State.READY
+	updater.changed.emit()
+	check(main.menu.download_button.text == "Instalar" and main.menu.progress_bar.visible, "mostra Instalar")
+	updater.state = updater.State.IDLE
 	ProjectSettings.set_setting("application/config/build", 0)
 	DirAccess.remove_absolute(config.path)

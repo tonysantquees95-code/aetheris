@@ -3,7 +3,7 @@ name: App (Android)
 # Testa o jogo e gera o APK. Cada versão boa vira uma release "1.N" com Aetheris.apk.
 on:
   push:
-    branches: [main]
+    branches: [main, atualizacao-no-jogo]
   workflow_dispatch:
 
 permissions:
@@ -46,6 +46,8 @@ jobs:
           grep -q ", 0 falhas" testes.log
           ! grep -q "SCRIPT ERROR" testes.log
           python3 tools/validate_data.py
+      - name: Preparar a parte Android
+        run: bash .github/preparar-android.sh
       - name: Exportar o APK
         run: |
           N=${{ github.run_number }}
@@ -68,6 +70,7 @@ jobs:
 
   publicar:
     needs: [android]
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: write

@@ -11,6 +11,8 @@ var page: String = "menu"
 var from_title: bool = false
 var update_label: Label
 var download_button: Button
+var check_button: Button
+var progress_bar: ProgressBar
 
 func _ready() -> void:
 	theme = UiKit.theme()
@@ -60,8 +62,15 @@ func _show(next: String) -> void:
 		column.add_child(UiKit.label("Versão instalada: %s" % ProjectSettings.get_setting("application/config/version", "?")))
 		update_label = UiKit.label(Updater.status)
 		column.add_child(update_label)
-		first = _add("Procurar atualização", Updater.check)
-		download_button = _add("Baixar", Updater.download)
+		progress_bar = ProgressBar.new()
+		progress_bar.max_value = 1.0
+		progress_bar.step = 0.001
+		progress_bar.show_percentage = false
+		progress_bar.custom_minimum_size.y = 24
+		column.add_child(progress_bar)
+		check_button = _add("Procurar atualização", Updater.check)
+		first = check_button
+		download_button = _add("Baixar", _update_action)
 		_add("Voltar", back)
 		_refresh_update()
 	elif page == "quit":
@@ -85,7 +94,18 @@ func _show(next: String) -> void:
 func _refresh_update() -> void:
 	if page == "update" and is_instance_valid(update_label):
 		update_label.text = Updater.status
-		download_button.visible = not Updater.download_url.is_empty()
+		var state: int = Updater.state
+		download_button.visible = state == Updater.State.AVAILABLE or state == Updater.State.READY
+		download_button.text = "Instalar" if state == Updater.State.READY else "Baixar"
+		check_button.disabled = state == Updater.State.CHECKING or state == Updater.State.DOWNLOADING
+		progress_bar.visible = state == Updater.State.DOWNLOADING or state == Updater.State.READY
+		progress_bar.value = Updater.progress
+
+func _update_action() -> void:
+	if Updater.state == Updater.State.READY:
+		Updater.install()
+	else:
+		Updater.download()
 
 func _add(text: String, action: Callable) -> Button:
 	var button := UiKit.button(text, action)
