@@ -89,6 +89,8 @@ func _show(next: String) -> void:
 		column.add_child(UiKit.label("Versão %s · tela %d×%d · jogo %d×%d" % [
 			ProjectSettings.get_setting("application/config/version", "?"), screen.x, screen.y, window.x, window.y], 16))
 		first = _add("Voltar", back)
+	if first.disabled:
+		first = column.get_child(column.get_child_count() - 1)
 	first.grab_focus.call_deferred()
 
 func _refresh_update() -> void:
