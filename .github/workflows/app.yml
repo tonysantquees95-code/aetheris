@@ -3,7 +3,7 @@ name: App (Android)
 # Testa o jogo e gera o APK. Cada versão boa vira uma release "1.N" com Aetheris.apk.
 on:
   push:
-    branches: [main, atualizacao-no-jogo]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
