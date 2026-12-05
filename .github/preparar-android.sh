@@ -20,5 +20,8 @@ extra = """        <meta-data android:name="org.godotengine.plugin.v2.AetherisIn
         </provider>
 """
 assert s.count("</application>") == 1
-open(p, "w").write(s.replace("</application>", extra + "    </application>"))
+s = s.replace("</application>", extra + "    </application>")
+assert s.count("<application") == 1
+s = s.replace("<application", '<uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />\n\n    <application')
+open(p, "w").write(s)
 PY
