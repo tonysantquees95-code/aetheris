@@ -13,4 +13,5 @@
 ## Movimentações importantes
 | Data | O que mudou | Onde |
 | --- | --- | --- |
+| 2026-12-11 | README.md e CLAUDE.md mínimos (padrão da suíte) e Dependabot mensal | `README.md`, `CLAUDE.md`, `.github/dependabot.yml` |
 | 2026-12-04 | Marco 3, botão Atualizar e publicação automática | projeto inteiro |
