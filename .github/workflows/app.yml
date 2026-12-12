@@ -76,7 +76,7 @@ jobs:
         # o servidor só entrega a chave na main; no ramo de teste o APK fica com a chave descartável
         if: github.ref == 'refs/heads/main'
         run: bash .github/assinar-apk.sh build/Aetheris.apk
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: aetheris-android
           path: build/Aetheris.apk
